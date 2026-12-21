@@ -13,6 +13,17 @@ jobs:
     - name: Pobranie kodu
       uses: actions/checkout@v4
 
+    - name: Automatyczna naprawa AndroidManifest
+      run: |
+        python3 -c '
+        p = "app/src/main/AndroidManifest.xml"
+        s = open(p).read()
+        u = "http://" + "schemas." + "android.com" + "/apk/res/android"
+        import re
+        s = re.sub(r"xmlns:android=\"[^\"]*\"", f"xmlns:android=\"{u}\"", s)
+        open(p, "w").write(s)
+        '
+
     - name: Konfiguracja Javy 17
       uses: actions/setup-java@v4
       with:
